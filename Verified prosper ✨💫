@@ -1,0 +1,53 @@
+from pathlib import Path
+
+content = """plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+}
+
+android {
+    namespace = "com.prosper.launcher"
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId = "com.prosper.launcher"
+        minSdk = 23
+        targetSdk = 35
+
+        // Prosper Launcher 4.1
+        versionCode = 41
+        versionName = "4.1"
+    }
+
+    buildFeatures {
+        compose = true
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
+
+dependencies {
+    implementation("androidx.core:core-ktx:1.15.0")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
+    implementation("androidx.activity:activity-compose:1.10.0")
+
+    implementation(platform("androidx.compose:compose-bom:2025.01.00"))
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.ui:ui-graphics")
+    implementation("androidx.compose.ui:ui-tooling-preview")
+    implementation("androidx.compose.material3:material3")
+
+    debugImplementation("androidx.compose.ui:ui-tooling")
+}
+"""
+
+path = Path("/mnt/data/Prosper_Launcher_4.1_app_build.gradle.kts")
+path.write_text(content, encoding="utf-8")
+print(f"Created {path} ({path.stat().st_size} bytes)")
